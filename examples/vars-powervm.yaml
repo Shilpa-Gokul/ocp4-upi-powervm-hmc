@@ -1,58 +1,57 @@
 ---
 # The value for disk:
 #  SAN/iSCSI : sda -- this is default
-#  NVMe : nvme0n1 
+#  NVMe : nvme0n1
 disk: sda
 helper:
   name: "helper"
-  ipaddr: "192.168.7.77"
+  ipaddr: "9.114.98.79"
 dns:
   domain: "example.com"
   clusterid: "ocp4"
-  forwarder1: "8.8.8.8"
-  forwarder2: "8.8.4.4"
+  forwarder1: "9.9.9.9"
+  forwarder2: "9.3.1.200"
 dhcp:
-  router: "192.168.7.1"
-  bcast: "192.168.7.255"
-  netmask: "255.255.255.0"
-  poolstart: "192.168.7.10"
-  poolend: "192.168.7.30"
-  ipid: "192.168.7.0"
-  netmaskid: "255.255.255.0"
+  router: "9.114.96.1"
+  bcast: "9.114.99.255"
+  netmask: "255.255.252.0"
+  poolstart: "9.114.96.1"
+  poolend: "9.114.99.255"
+  ipid: "9.114.96.0"
+  netmaskid: "255.255.252.0"
 bootstrap:
   name: "bootstrap"
-  ipaddr: "192.168.7.20"
-  macaddr: "52:54:00:60:72:67"
-  pvmcec: powersystem-name1
-  pvmlpar: bootstrap-lpar-name
+  ipaddr: "9.114.99.168"
+  macaddr: "fa:59:61:4c:10:20"
+  pvmcec: C340F2U03-ZZ
+  pvmlpar: shil-bootstra-eca69090-000169a8
 masters:
   - name: "master0"
-    ipaddr: "192.168.7.21"
-    macaddr: "52:54:00:e7:9d:67"
-    pvmcec: powersystem-name1
-    pvmlpar: master0-lpar-name
+    ipaddr: "9.114.97.99"
+    macaddr: "fa:40:9b:93:08:20"
+    pvmcec: C340F2U03-ZZ
+    pvmlpar: shil-master-1-44ad37e7-000169c0
   - name: "master1"
-    ipaddr: "192.168.7.22"
-    macaddr: "52:54:00:80:16:23"
-    pvmcec: powersystem-name1
-    pvmlpar: master1-lpar-name
+    ipaddr: "9.114.99.169"
+    macaddr: "fa:e5:38:e3:69:20"
+    pvmcec: C340F2U03-ZZ
+    pvmlpar: shil-master-2-9fccedcd-000169c3
   - name: "master2"
-    ipaddr: "192.168.7.23"
-    macaddr: "52:54:00:d5:1c:39"
-    pvmcec: powersystem-name1
-    pvmlpar: master2-lpar-name
+    ipaddr: "9.114.98.61"
+    macaddr: "fa:73:a8:00:ff:20"
+    pvmcec: C340F2U03-ZZ
+    pvmlpar: shil-master-3-60221408-000169cc
 workers:
   - name: "worker0"
-    ipaddr: "192.168.7.11"
-    macaddr: "52:54:00:f4:26:a1"
-    pvmcec: powersystem-name2
-    pvmlpar: worker0-lpar-name
+    ipaddr: "9.114.99.200"
+    macaddr: "fa:1c:6c:8c:0b:20"
+    pvmcec: C340F2U03-ZZ
+    pvmlpar: shil-worker-1-9453f391-000169b1
   - name: "worker1"
-    ipaddr: "192.168.7.12"
-    macaddr: "52:54:00:82:90:00"
-    pvmcec: powersystem-name2
-    pvmlpar: worker1-lpar-name
-
+    ipaddr: "9.114.98.65"
+    macaddr: "fa:ea:3a:bb:ed:20"
+    pvmcec: C340F2U03-ZZ
+    pvmlpar: shil-worker-2-f32b88ca-000169b4
 
 ssh_gen_key: false
 ppc64le: true
@@ -72,7 +71,8 @@ setup_registry:
   mirror_from_file: false
   mirror_archive: http://mirror.host.domain/openshift-v4/OCP/mirror-4.8.13.tar
 
-force_ocp_download: true
+force_ocp_download: false
+ocp_release: "4.21"
 ######################
 # URL path to OCP download site
 ocp_base_url: "https://mirror.openshift.com/pub/openshift-v4/ppc64le"
@@ -82,11 +82,11 @@ ocp_base_url: "https://mirror.openshift.com/pub/openshift-v4/ppc64le"
 #ocp_rhcos_base: "dependencies/rhcos/pre-release"
 #ocp_rhcos_tag: "45.82.202006191459-0"
 # for release build
-ocp_rhcos_base: "dependencies/rhcos/4.13"
+ocp_rhcos_base: "dependencies/rhcos/{{ ocp_release }}"
 ocp_rhcos_tag: "latest"
 ocp_bios: "{{ ocp_base_url}}/{{ ocp_rhcos_base }}/{{ ocp_rhcos_tag }}/rhcos-live-rootfs.ppc64le.img"
 ocp_initramfs: "{{ ocp_base_url}}/{{ ocp_rhcos_base }}/{{ ocp_rhcos_tag }}/rhcos-live-initramfs.ppc64le.img"
-ocp_install_kernel: "{{ ocp_base_url}}/{{ ocp_rhcos_base }}/{{ ocp_rhcos_tag }}/rhcos-live-kernel-ppc64le"
+ocp_install_kernel: "{{ ocp_base_url}}/{{ ocp_rhcos_base }}/{{ ocp_rhcos_tag }}/rhcos-live-kernel.ppc64le"
 ########################
 # Client/install for OCP
 # for night build
@@ -94,13 +94,11 @@ ocp_install_kernel: "{{ ocp_base_url}}/{{ ocp_rhcos_base }}/{{ ocp_rhcos_tag }}/
 #ocp_client_tag: "4.5.0-0.nightly-ppc64le-2020-07-12-172552"
 # for release build
 ocp_client_base: "clients/ocp"
-ocp_client_tag: "latest-4.13"
+ocp_client_tag: "latest-{{ ocp_release }}"
 ocp_client: "{{ ocp_base_url}}/{{ ocp_client_base }}/{{ ocp_client_tag }}/openshift-client-linux.tar.gz"
 ocp_installer: "{{ ocp_base_url}}/{{ ocp_client_base }}/{{ ocp_client_tag }}/openshift-install-linux.tar.gz"
 
-helm_source: "https://get.helm.sh/helm-v3.2.4-linux-ppc64le.tar.gz"
-
-
+helm_source: "https://get.helm.sh/helm-v3.20.1-linux-ppc64le.tar.gz"
 ##########################################################
 # Variables defined for used by ocp4-upi-powervm-playbooks
 # pvmcec : The physical machine where the LPAR(node) is running on
@@ -108,7 +106,7 @@ helm_source: "https://get.helm.sh/helm-v3.2.4-linux-ppc64le.tar.gz"
 ### Note: pvmcec and pvmlpar are required for all cluster nodes defined in this vars.yaml file
 # pvm_hmc : The HMC host IP and user, it is used to run HMC CLI remotely, the helper need to be able to ssh to HMC without a password
 ##########################################################
-pvm_hmc: hmcuser@192.168.7.100
+pvm_hmc: hscroot@9.47.92.103
 
 ##########################################################
 # Variables used by ocp4-playbook
@@ -123,8 +121,8 @@ install_config:
   public_ssh_key: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
 
 workdir: "~/ocp4-pvm"
-storage_type: 
-log_level: info
+storage_type:
+log_level: debug
 release_image_override: ""
 
 node_connection_timeout: 2700
@@ -136,7 +134,6 @@ sysctl_tuned_options: false
 enable_local_registry: "{{ setup_registry.deploy }}"
 
 powervm_rmc: true
-
 
 # setup the proxy server on bastion if set it to true
 setup_squid_proxy: false
